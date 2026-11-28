@@ -35,9 +35,9 @@ export function EstadoVazio({ mensagem = 'Nenhum jogo encontrado.', titulo, chil
   return (
     <div className="rg-estado rg-estado-vazio" role="status">
       <svg width="42" height="42" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="2" y="3" width="24" height="22" rx="3" fill="#211e2d" stroke="#3d3752" strokeWidth="1.5" />
-        <rect x="6" y="6" width="16" height="2.5" rx="1" fill="#4f486b" />
-        <rect x="6" y="11" width="16" height="10" rx="1.5" fill="#181621" stroke="#3d3752" />
+        <rect x="2" y="3" width="24" height="22" rx="3" fill="#d4d2d8" stroke="#1f1d24" strokeWidth="1.5" />
+        <rect x="6" y="6" width="16" height="2.5" rx="1" fill="#4a4754" />
+        <rect x="6" y="11" width="16" height="10" rx="1.5" fill="#f6f4ee" stroke="#1f1d24" />
       </svg>
       <p className="mb-0 fw-semibold">{titulo || mensagem}</p>
       {children}

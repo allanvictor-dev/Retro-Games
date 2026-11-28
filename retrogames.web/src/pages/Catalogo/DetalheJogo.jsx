@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { jogoApi } from '../../api/servicos.js'
 import { obterMensagemErro } from '../../api/erros.js'
-import { obterArteJogo } from '../../lib/artes.js'
+import { obterArteJogo, obterFormatoConsole } from '../../lib/artes.js'
 import { formatarPreco } from '../../lib/formato.js'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado.jsx'
 import { useAutenticacao } from '../../hooks/useAutenticacao.js'
@@ -18,7 +18,7 @@ export default function DetalheJogo() {
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [tentativa, setTentativa] = useState(0)
-  const molduraRef = useRef(null)
+  const cartuchoRef = useRef(null)
 
   useEffect(() => {
     let ativo = true
@@ -31,8 +31,8 @@ export default function DetalheJogo() {
     return () => { ativo = false }
   }, [id, tentativa])
 
-  function inclinarCapa(evento) {
-    const el = molduraRef.current
+  function inclinarCartucho(evento) {
+    const el = cartuchoRef.current
     if (!el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
@@ -43,8 +43,8 @@ export default function DetalheJogo() {
     el.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`
   }
 
-  function resetarCapa() {
-    if (molduraRef.current) molduraRef.current.style.transform = ''
+  function resetarCartucho() {
+    if (cartuchoRef.current) cartuchoRef.current.style.transform = ''
   }
 
   const quantidade = itens.find(item => item.idJogo === jogo?.id)?.quantidade || 0
@@ -57,24 +57,29 @@ export default function DetalheJogo() {
         <MensagemErro mensagem={erro} tentarNovamente={() => setTentativa(valor => valor + 1)} />
       ) : jogo && (
         <article className="row g-4 g-lg-5 align-items-start">
-          <div className="col-12 col-md-5 rg-detalhe-capa-palco">
+          <div className="col-12 col-md-5 rg-detalhe-palco">
             <div
-              ref={molduraRef}
-              className="rg-detalhe-capa"
-              onMouseMove={inclinarCapa}
-              onMouseLeave={resetarCapa}
+              ref={cartuchoRef}
+              className={`rg-cartucho rg-cartucho-detalhe rg-console-${obterFormatoConsole(jogo.nomePlataforma)}`}
+              onMouseMove={inclinarCartucho}
+              onMouseLeave={resetarCartucho}
             >
-              <div className="rg-capa-moldura rg-capa-crt">
+              <div className="rg-label-janela">
                 <img
                   src={obterArteJogo(jogo)}
                   alt={`Arte de capa do jogo ${jogo.nome}`}
-                  className="rg-capa-img"
+                  className="rg-label-img"
                 />
                 {esgotado && <p className="rg-carimbo">Esgotado</p>}
               </div>
-              <div className="d-flex justify-content-between align-items-center pt-2 px-1">
-                <span className="rg-plataforma-tag">{jogo.nomePlataforma}</span>
-                <span className="rg-ano-condicao rg-mono">#{String(jogo.id).padStart(3, '0')} · {jogo.anoLancamento}</span>
+              <div className="mt-3">
+                <div className="rg-plaquinha">
+                  <span className="rg-console-badge">{jogo.nomePlataforma}</span>
+                  <div className="d-flex justify-content-between align-items-center rg-mono small">
+                    <span>REF #{String(jogo.id).padStart(3, '0')}</span>
+                    <span>{jogo.anoLancamento}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -100,7 +105,7 @@ export default function DetalheJogo() {
                   {esgotado ? 'Esgotado' : quantidade >= QUANTIDADE_MAXIMA ? 'Limite de 10 unidades' : 'Adicionar ao carrinho'}
                 </button>
               )}
-              <span className="rg-mono small text-body-secondary" aria-live="polite">
+              <span className="rg-mono small fw-bold" aria-live="polite">
                 No carrinho: {quantidade}
               </span>
             </div>

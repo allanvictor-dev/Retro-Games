@@ -70,40 +70,21 @@ export default function Catalogo() {
 
   return (
     <>
-      <section className="rg-hero mb-4">
-        <div className="row g-4 align-items-center">
-          <div className="col-12 col-lg-6">
-            <span className="rg-eyebrow mb-3">Acervo de Colecionador</span>
-            <h1 className="rg-hero-titulo mb-3">Clássicos em cartucho, prontos para rodar.</h1>
-            <p className="rg-hero-sub mb-4">
-              Jogos originais e recondicionados para console retrô, conferidos um a um e com preço direto na etiqueta.
-            </p>
-            <div className="d-flex flex-wrap align-items-center gap-3">
-              <a href="#catalogo-filtros" className="btn btn-primary px-4 py-2">
-                Explorar catálogo
-              </a>
-              {resultado && (
-                <span className="rg-mono small text-body-secondary" aria-live="polite">
-                  {resultado.totalItens} {resultado.totalItens === 1 ? 'título disponível' : 'títulos disponíveis'}
-                </span>
-              )}
-            </div>
-          </div>
-          <div className="col-12 col-lg-6">
-            <div className="rg-bezel">
-              <div className="rg-bezel-interno rg-hero-foto-wrap rg-capa-crt">
-                <img
-                  src="/artes/hero-vitrine.jpg"
-                  alt="Monitor CRT clássico iluminando cartuchos retrô em estante escura"
-                  className="rg-hero-foto"
-                />
-              </div>
-            </div>
-          </div>
+      <header className="rg-catalogo-topo d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <h1 className="rg-catalogo-titulo mb-2">Acervo de cartuchos</h1>
+          <p className="rg-catalogo-sub mb-0">
+            Edições clássicas testadas em bancada, organizadas por console e com preço direto na etiqueta.
+          </p>
         </div>
-      </section>
+        {resultado && (
+          <span className="rg-acervo-contagem" aria-live="polite">
+            {resultado.totalItens} {resultado.totalItens === 1 ? 'título no acervo' : 'títulos no acervo'}
+          </span>
+        )}
+      </header>
 
-      <div id="catalogo-filtros" className="rg-painel mb-4">
+      <div id="catalogo-filtros" className="rg-filtros-barra mb-4">
         <div className="row g-3 align-items-end">
           <form className="col-md-6" onSubmit={evento => {
             evento.preventDefault()
@@ -144,7 +125,7 @@ export default function Catalogo() {
       ) : resultado && (
         <>
           {resultado.itens.length === 0 ? <EstadoVazio /> : (
-            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 rg-grade-jogos">
+            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 rg-prateleira">
               {resultado.itens.map(jogo => <div className="col" key={jogo.id}><CardJogo jogo={jogo} /></div>)}
             </div>
           )}

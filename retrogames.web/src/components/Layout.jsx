@@ -19,17 +19,16 @@ export default function Layout() {
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <div className="rg-ambiente" aria-hidden="true" />
       <nav className="navbar navbar-expand-lg navbar-dark sticky-top rg-navbar">
         <div className="container">
           <NavLink className="navbar-brand" to="/">
             <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="2" y="3" width="24" height="22" rx="3" fill="#252233" stroke="#6d4aff" strokeWidth="1.5" />
-              <rect x="5" y="6" width="18" height="3" rx="1" fill="#6d4aff" />
-              <rect x="5" y="11" width="18" height="10" rx="1.5" fill="#f4f1ea" />
-              <rect x="16" y="15" width="5" height="4" rx="1" fill="#f2691b" />
+              <rect x="2" y="3" width="24" height="22" rx="3" fill="#f6f4ee" stroke="#1f1d24" strokeWidth="1.5" />
+              <rect x="5" y="6" width="18" height="3" rx="1" fill="#1f1d24" />
+              <rect x="5" y="11" width="18" height="10" rx="1.5" fill="#d4d2d8" stroke="#1f1d24" strokeWidth="1" />
+              <rect x="16" y="15" width="5" height="4" rx="1" fill="#e85d1a" />
             </svg>
-            <span>RetroGames</span>
+            <span>RETROGAMES</span>
           </NavLink>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
