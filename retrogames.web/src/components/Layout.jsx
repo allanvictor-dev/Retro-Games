@@ -41,6 +41,9 @@ export default function Layout() {
               <NavLink className="nav-link" to="/carrinho">
                 Carrinho <span className="rg-contador" aria-live="polite">{quantidadeTotal}</span>
               </NavLink>
+              {estaAutenticado && !ehAdministrador && (
+                <NavLink className="nav-link" to="/meus-pedidos">Meus pedidos</NavLink>
+              )}
               {ehAdministrador && (
                 <>
                   <NavLink className="nav-link" to="/admin/jogos">Administração</NavLink>
