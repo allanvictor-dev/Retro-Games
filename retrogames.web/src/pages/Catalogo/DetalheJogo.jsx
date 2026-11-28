@@ -114,6 +114,11 @@ export default function DetalheJogo() {
               <span className="rg-mono small fw-bold" aria-live="polite">
                 No carrinho: {quantidade}
               </span>
+              {estaAutenticado && quantidade > 0 && (
+                <Link className="btn btn-outline-secondary btn-sm" to="/carrinho">
+                  Ver carrinho
+                </Link>
+              )}
             </div>
 
             <dl className="row rg-painel rg-ficha mx-0 mb-4 gy-2">
