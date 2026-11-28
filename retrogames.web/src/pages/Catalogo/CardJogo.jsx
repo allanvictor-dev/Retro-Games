@@ -18,6 +18,7 @@ export default function CardJogo({ jogo }) {
           />
           {jogo.estoque <= 0 && <p className="rg-carimbo">Esgotado</p>}
         </div>
+        {formato === 'snes' && <div className="rg-cartucho-sulco" aria-hidden="true" />}
       </div>
 
       <div className="rg-prateleira-tabua d-flex flex-column flex-grow-1">

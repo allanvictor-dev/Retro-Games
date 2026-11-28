@@ -70,54 +70,68 @@ export default function Catalogo() {
 
   return (
     <>
-      <header className="rg-catalogo-topo d-flex flex-wrap justify-content-between align-items-end gap-3">
-        <div>
-          <h1 className="rg-catalogo-titulo mb-2">Acervo de cartuchos</h1>
-          <p className="rg-catalogo-sub mb-0">
-            Edições clássicas testadas em bancada, organizadas por console e com preço direto na etiqueta.
-          </p>
+      <section className="rg-hero-a mb-4">
+        <div className="row g-4 align-items-center">
+          <div className="col-12 col-lg-6">
+            <h1 className="rg-hero-a-titulo mb-3">Acervo de cartuchos clássicos</h1>
+            <p className="rg-hero-a-sub mb-4">
+              Edições originais testadas, rótulos preservados e entrega para colecionadores.
+            </p>
+            <div className="d-flex flex-wrap align-items-center gap-3">
+              <a href="#catalogo-filtros" className="btn btn-primary text-uppercase px-4 py-2">
+                Explorar acervo
+              </a>
+              {resultado && (
+                <span className="rg-mono small fw-bold text-body-secondary" aria-live="polite">
+                  {resultado.totalItens} {resultado.totalItens === 1 ? 'título' : 'títulos'}
+                </span>
+              )}
+            </div>
+          </div>
+          <div className="col-12 col-lg-6">
+            <div className="rg-hero-a-foto">
+              <img
+                src="/artes/hero-vitrine.jpg"
+                alt="Monitor CRT clássico ao lado de cartuchos retrô"
+              />
+            </div>
+          </div>
         </div>
-        {resultado && (
-          <span className="rg-acervo-contagem" aria-live="polite">
-            {resultado.totalItens} {resultado.totalItens === 1 ? 'título no acervo' : 'títulos no acervo'}
-          </span>
-        )}
-      </header>
+      </section>
 
-      <div id="catalogo-filtros" className="rg-filtros-barra mb-4">
-        <div className="row g-3 align-items-end">
-          <form className="col-md-6" onSubmit={evento => {
+      <div id="catalogo-filtros" className="mb-4">
+        <div className="rg-filtros-segmentados">
+          <form className="rg-filtro-celula" onSubmit={evento => {
             evento.preventDefault()
             alterarFiltro('busca', new FormData(evento.currentTarget).get('busca').trim())
           }}>
-            <label htmlFor="busca" className="form-label">Buscar por nome</label>
-            <div className="input-group">
-              <input key={busca} id="busca" name="busca" className="form-control" defaultValue={busca} placeholder="Nome do jogo" />
-              <button className="btn btn-primary" type="submit">Buscar</button>
-            </div>
+            <label htmlFor="busca" className="visually-hidden">Buscar por nome</label>
+            <input key={busca} id="busca" name="busca" className="form-control flex-grow-1"
+              defaultValue={busca} placeholder="Buscar jogo..." />
+            <button className="rg-filtro-btn" type="submit">Buscar</button>
           </form>
-          <div className="col-6 col-md-3">
-            <label htmlFor="plataforma" className="form-label">Plataforma</label>
+          <div className="rg-filtro-celula">
+            <label htmlFor="plataforma" className="visually-hidden">Plataforma</label>
             <select id="plataforma" className="form-select" value={idPlataforma} onChange={evento => alterarFiltro('idPlataforma', evento.target.value)}>
-              <option value="">Todas</option>
+              <option value="">Plataforma: Todas</option>
               {opcoes.plataformas.map(plataforma => <option key={plataforma.id} value={plataforma.id}>{plataforma.nome}</option>)}
             </select>
           </div>
-          <div className="col-6 col-md-3">
-            <label htmlFor="genero" className="form-label">Gênero</label>
+          <div className="rg-filtro-celula">
+            <label htmlFor="genero" className="visually-hidden">Gênero</label>
             <select id="genero" className="form-select" value={idGenero} onChange={evento => alterarFiltro('idGenero', evento.target.value)}>
-              <option value="">Todos</option>
+              <option value="">Gênero: Todos</option>
               {opcoes.generos.map(genero => <option key={genero.id} value={genero.id}>{genero.nome}</option>)}
             </select>
           </div>
-          {temFiltro && (
-            <div className="col-12">
-              <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setParametros({})}>
-                Limpar filtros
-              </button>
-            </div>
-          )}
         </div>
+        {temFiltro && (
+          <div className="mt-2">
+            <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setParametros({})}>
+              Limpar filtros
+            </button>
+          </div>
+        )}
       </div>
       {erroOpcoes && <MensagemErro mensagem={erroOpcoes} tentarNovamente={() => setTentativaOpcoes(valor => valor + 1)} />}
       {carregando ? <Carregando /> : erro ? (
