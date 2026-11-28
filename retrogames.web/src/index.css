@@ -168,6 +168,39 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   .rg-navbar .nav-link.active {
     border-left-color: var(--rg-laranja-vivo);
   }
+
+  .rg-navbar .rg-dropdown {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.rg-dropdown {
+  background-color: var(--rg-creme);
+  border: 2px solid var(--rg-tinta);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--rg-tinta);
+  padding: 0.35rem;
+}
+
+.rg-dropdown .dropdown-item {
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--rg-tinta);
+  border-radius: 4px;
+  padding: 0.45rem 0.75rem;
+}
+
+.rg-dropdown .dropdown-item:hover,
+.rg-dropdown .dropdown-item:focus {
+  background-color: #ece9e0;
+  color: var(--rg-tinta);
+}
+
+.rg-dropdown .dropdown-item.active {
+  background-color: var(--rg-laranja);
+  color: #ffffff;
 }
 
 .rg-contador {
