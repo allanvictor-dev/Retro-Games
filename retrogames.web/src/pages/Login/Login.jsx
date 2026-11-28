@@ -46,26 +46,28 @@ export default function Login() {
   return (
     <div className="row justify-content-center">
       <div className="col-12 col-sm-8 col-md-6 col-lg-4">
-        <h1 className="mb-4">Entrar</h1>
-        {erro && <div className="alert alert-danger" role="alert">{erro}</div>}
-        <form onSubmit={enviar}>
-          <div className="mb-3">
-            <label htmlFor="email" className="form-label">E-mail</label>
-            <input id="email" type="email" className="form-control" autoComplete="email"
-              required value={email} onChange={evento => setEmail(evento.target.value)} />
-          </div>
-          <div className="mb-3">
-            <label htmlFor="senha" className="form-label">Senha</label>
-            <input id="senha" type="password" className="form-control" autoComplete="current-password"
-              required value={senha} onChange={evento => setSenha(evento.target.value)} />
-          </div>
-          <button type="submit" className="btn btn-primary w-100" disabled={enviando}>
-            {enviando ? 'Entrando...' : 'Entrar'}
-          </button>
-        </form>
-        <p className="mt-3 text-center">
-          Não tem conta? <Link to="/cadastro">Criar conta</Link>
-        </p>
+        <div className="rg-painel">
+          <h1 className="mb-4">Entrar</h1>
+          {erro && <div className="alert alert-danger" role="alert">{erro}</div>}
+          <form onSubmit={enviar}>
+            <div className="mb-3">
+              <label htmlFor="email" className="form-label">E-mail</label>
+              <input id="email" type="email" className="form-control" autoComplete="email"
+                required value={email} onChange={evento => setEmail(evento.target.value)} />
+            </div>
+            <div className="mb-3">
+              <label htmlFor="senha" className="form-label">Senha</label>
+              <input id="senha" type="password" className="form-control" autoComplete="current-password"
+                required value={senha} onChange={evento => setSenha(evento.target.value)} />
+            </div>
+            <button type="submit" className="btn btn-primary w-100" disabled={enviando}>
+              {enviando ? 'Entrando...' : 'Entrar'}
+            </button>
+          </form>
+          <p className="mt-3 mb-0 text-center">
+            Não tem conta? <Link to="/cadastro">Criar conta</Link>
+          </p>
+        </div>
       </div>
     </div>
   )

@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
+import { EstadoVazio } from '../components/MensagensEstado.jsx'
 
 export default function NaoEncontrada() {
   return (
-    <div>
-      <h1>Página não encontrada</h1>
-      <p>O endereço informado não existe.</p>
-      <Link to="/" className="btn btn-primary mt-3">Voltar ao catálogo</Link>
+    <div className="py-4 text-center">
+      <h1 className="mb-3">Página não encontrada</h1>
+      <EstadoVazio mensagem="O endereço informado não existe ou foi movido." />
+      <Link to="/" className="btn btn-primary mt-2">Voltar ao catálogo</Link>
     </div>
   )
 }

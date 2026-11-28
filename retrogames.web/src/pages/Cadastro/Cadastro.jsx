@@ -70,44 +70,46 @@ export default function Cadastro() {
   return (
     <div className="row justify-content-center">
       <div className="col-12 col-sm-8 col-md-6 col-lg-4">
-        <h1 className="mb-4">Criar conta</h1>
-        {erro && <div className="alert alert-danger" role="alert">{erro}</div>}
-        <form onSubmit={enviar} noValidate>
-          <div className="mb-3">
-            <label htmlFor="nome" className="form-label">Nome</label>
-            <input id="nome" type="text" autoComplete="name"
-              className={'form-control' + (errosCampos.nome ? ' is-invalid' : '')}
-              aria-invalid={errosCampos.nome ? 'true' : undefined}
-              aria-describedby={errosCampos.nome ? 'nome-erro' : undefined}
-              value={nome} onChange={evento => setNome(evento.target.value)} />
-            {errosCampos.nome && <div id="nome-erro" className="invalid-feedback text-danger-emphasis">{errosCampos.nome}</div>}
-          </div>
-          <div className="mb-3">
-            <label htmlFor="email" className="form-label">E-mail</label>
-            <input id="email" type="email" autoComplete="email"
-              className={'form-control' + (errosCampos.email ? ' is-invalid' : '')}
-              aria-invalid={errosCampos.email ? 'true' : undefined}
-              aria-describedby={errosCampos.email ? 'email-erro' : undefined}
-              value={email} onChange={evento => setEmail(evento.target.value)} />
-            {errosCampos.email && <div id="email-erro" className="invalid-feedback text-danger-emphasis">{errosCampos.email}</div>}
-          </div>
-          <div className="mb-3">
-            <label htmlFor="senha" className="form-label">Senha</label>
-            <input id="senha" type="password" autoComplete="new-password"
-              className={'form-control' + (errosCampos.senha ? ' is-invalid' : '')}
-              aria-invalid={errosCampos.senha ? 'true' : undefined}
-              aria-describedby={errosCampos.senha ? 'senha-ajuda senha-erro' : 'senha-ajuda'}
-              value={senha} onChange={evento => setSenha(evento.target.value)} />
-            <div id="senha-ajuda" className="form-text">Mínimo de 6 caracteres.</div>
-            {errosCampos.senha && <div id="senha-erro" className="invalid-feedback text-danger-emphasis">{errosCampos.senha}</div>}
-          </div>
-          <button type="submit" className="btn btn-primary w-100" disabled={enviando}>
-            {enviando ? 'Criando conta...' : 'Criar conta'}
-          </button>
-        </form>
-        <p className="mt-3 text-center">
-          Já tem conta? <Link to="/login">Entrar</Link>
-        </p>
+        <div className="rg-painel">
+          <h1 className="mb-4">Criar conta</h1>
+          {erro && <div className="alert alert-danger" role="alert">{erro}</div>}
+          <form onSubmit={enviar} noValidate>
+            <div className="mb-3">
+              <label htmlFor="nome" className="form-label">Nome</label>
+              <input id="nome" type="text" autoComplete="name"
+                className={'form-control' + (errosCampos.nome ? ' is-invalid' : '')}
+                aria-invalid={errosCampos.nome ? 'true' : undefined}
+                aria-describedby={errosCampos.nome ? 'nome-erro' : undefined}
+                value={nome} onChange={evento => setNome(evento.target.value)} />
+              {errosCampos.nome && <div id="nome-erro" className="invalid-feedback text-danger-emphasis">{errosCampos.nome}</div>}
+            </div>
+            <div className="mb-3">
+              <label htmlFor="email" className="form-label">E-mail</label>
+              <input id="email" type="email" autoComplete="email"
+                className={'form-control' + (errosCampos.email ? ' is-invalid' : '')}
+                aria-invalid={errosCampos.email ? 'true' : undefined}
+                aria-describedby={errosCampos.email ? 'email-erro' : undefined}
+                value={email} onChange={evento => setEmail(evento.target.value)} />
+              {errosCampos.email && <div id="email-erro" className="invalid-feedback text-danger-emphasis">{errosCampos.email}</div>}
+            </div>
+            <div className="mb-3">
+              <label htmlFor="senha" className="form-label">Senha</label>
+              <input id="senha" type="password" autoComplete="new-password"
+                className={'form-control' + (errosCampos.senha ? ' is-invalid' : '')}
+                aria-invalid={errosCampos.senha ? 'true' : undefined}
+                aria-describedby={errosCampos.senha ? 'senha-ajuda senha-erro' : 'senha-ajuda'}
+                value={senha} onChange={evento => setSenha(evento.target.value)} />
+              <div id="senha-ajuda" className="form-text">Mínimo de 6 caracteres.</div>
+              {errosCampos.senha && <div id="senha-erro" className="invalid-feedback text-danger-emphasis">{errosCampos.senha}</div>}
+            </div>
+            <button type="submit" className="btn btn-primary w-100" disabled={enviando}>
+              {enviando ? 'Criando conta...' : 'Criar conta'}
+            </button>
+          </form>
+          <p className="mt-3 mb-0 text-center">
+            Já tem conta? <Link to="/login">Entrar</Link>
+          </p>
+        </div>
       </div>
     </div>
   )
