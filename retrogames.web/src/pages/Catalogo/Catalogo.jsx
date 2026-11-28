@@ -68,31 +68,34 @@ export default function Catalogo() {
 
   return (
     <>
-      <h1 className="mb-4">Catálogo de jogos</h1>
-      <div className="row g-3 mb-4">
-        <form className="col-md-6" onSubmit={evento => {
-          evento.preventDefault()
-          alterarFiltro('busca', new FormData(evento.currentTarget).get('busca').trim())
-        }}>
-          <label htmlFor="busca" className="form-label">Buscar por nome</label>
-          <div className="input-group">
-            <input key={busca} id="busca" name="busca" className="form-control" defaultValue={busca} placeholder="Nome do jogo" />
-            <button className="btn btn-primary" type="submit">Buscar</button>
+      <h1 className="rg-titulo-pagina">Catálogo de jogos</h1>
+      <p className="rg-subtitulo">Clássicos de console revisados e prontos para a sua estante.</p>
+      <div className="rg-painel mb-4">
+        <div className="row g-3">
+          <form className="col-md-6" onSubmit={evento => {
+            evento.preventDefault()
+            alterarFiltro('busca', new FormData(evento.currentTarget).get('busca').trim())
+          }}>
+            <label htmlFor="busca" className="form-label">Buscar por nome</label>
+            <div className="input-group">
+              <input key={busca} id="busca" name="busca" className="form-control" defaultValue={busca} placeholder="Nome do jogo" />
+              <button className="btn btn-primary" type="submit">Buscar</button>
+            </div>
+          </form>
+          <div className="col-md-3">
+            <label htmlFor="plataforma" className="form-label">Plataforma</label>
+            <select id="plataforma" className="form-select" value={idPlataforma} onChange={evento => alterarFiltro('idPlataforma', evento.target.value)}>
+              <option value="">Todas</option>
+              {opcoes.plataformas.map(plataforma => <option key={plataforma.id} value={plataforma.id}>{plataforma.nome}</option>)}
+            </select>
           </div>
-        </form>
-        <div className="col-md-3">
-          <label htmlFor="plataforma" className="form-label">Plataforma</label>
-          <select id="plataforma" className="form-select" value={idPlataforma} onChange={evento => alterarFiltro('idPlataforma', evento.target.value)}>
-            <option value="">Todas</option>
-            {opcoes.plataformas.map(plataforma => <option key={plataforma.id} value={plataforma.id}>{plataforma.nome}</option>)}
-          </select>
-        </div>
-        <div className="col-md-3">
-          <label htmlFor="genero" className="form-label">Gênero</label>
-          <select id="genero" className="form-select" value={idGenero} onChange={evento => alterarFiltro('idGenero', evento.target.value)}>
-            <option value="">Todos</option>
-            {opcoes.generos.map(genero => <option key={genero.id} value={genero.id}>{genero.nome}</option>)}
-          </select>
+          <div className="col-md-3">
+            <label htmlFor="genero" className="form-label">Gênero</label>
+            <select id="genero" className="form-select" value={idGenero} onChange={evento => alterarFiltro('idGenero', evento.target.value)}>
+              <option value="">Todos</option>
+              {opcoes.generos.map(genero => <option key={genero.id} value={genero.id}>{genero.nome}</option>)}
+            </select>
+          </div>
         </div>
       </div>
       {erroOpcoes && <MensagemErro mensagem={erroOpcoes} tentarNovamente={() => setTentativaOpcoes(valor => valor + 1)} />}
@@ -101,7 +104,7 @@ export default function Catalogo() {
       ) : resultado && (
         <>
           {resultado.itens.length === 0 ? <EstadoVazio /> : (
-            <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 rg-prateleira">
               {resultado.itens.map(jogo => <div className="col" key={jogo.id}><CardJogo jogo={jogo} /></div>)}
             </div>
           )}
