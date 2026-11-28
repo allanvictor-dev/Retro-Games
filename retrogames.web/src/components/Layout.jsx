@@ -19,13 +19,14 @@ export default function Layout() {
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <nav className="navbar navbar-expand-lg navbar-dark rg-navbar">
+      <div className="rg-ambiente" aria-hidden="true" />
+      <nav className="navbar navbar-expand-lg navbar-dark sticky-top rg-navbar">
         <div className="container">
           <NavLink className="navbar-brand" to="/">
             <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="2" y="3" width="24" height="22" rx="3" fill="#faf9f6" />
-              <rect x="5" y="6" width="18" height="3" rx="1" fill="#4a2c86" />
-              <rect x="5" y="11" width="18" height="10" rx="1.5" fill="#eeece7" stroke="#c9c6be" />
+              <rect x="2" y="3" width="24" height="22" rx="3" fill="#252233" stroke="#6d4aff" strokeWidth="1.5" />
+              <rect x="5" y="6" width="18" height="3" rx="1" fill="#6d4aff" />
+              <rect x="5" y="11" width="18" height="10" rx="1.5" fill="#f4f1ea" />
               <rect x="16" y="15" width="5" height="4" rx="1" fill="#f2691b" />
             </svg>
             <span>RetroGames</span>
@@ -73,7 +74,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="rg-footer text-center py-3">
-        <div className="container small">RetroGames — Loja de jogos retrô</div>
+        <div className="container small">RetroGames | Loja de jogos retrô</div>
       </footer>
     </div>
   )

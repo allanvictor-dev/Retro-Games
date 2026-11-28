@@ -66,12 +66,45 @@ export default function Catalogo() {
     setParametros(novos)
   }
 
+  const temFiltro = Boolean(busca || idPlataforma || idGenero)
+
   return (
     <>
-      <h1 className="rg-titulo-pagina">Catálogo de jogos</h1>
-      <p className="rg-subtitulo">Clássicos de console revisados e prontos para a sua estante.</p>
-      <div className="rg-painel mb-4">
-        <div className="row g-3">
+      <section className="rg-hero mb-4">
+        <div className="row g-4 align-items-center">
+          <div className="col-12 col-lg-6">
+            <span className="rg-eyebrow mb-3">Acervo de Colecionador</span>
+            <h1 className="rg-hero-titulo mb-3">Clássicos em cartucho, prontos para rodar.</h1>
+            <p className="rg-hero-sub mb-4">
+              Jogos originais e recondicionados para console retrô, conferidos um a um e com preço direto na etiqueta.
+            </p>
+            <div className="d-flex flex-wrap align-items-center gap-3">
+              <a href="#catalogo-filtros" className="btn btn-primary px-4 py-2">
+                Explorar catálogo
+              </a>
+              {resultado && (
+                <span className="rg-mono small text-body-secondary" aria-live="polite">
+                  {resultado.totalItens} {resultado.totalItens === 1 ? 'título disponível' : 'títulos disponíveis'}
+                </span>
+              )}
+            </div>
+          </div>
+          <div className="col-12 col-lg-6">
+            <div className="rg-bezel">
+              <div className="rg-bezel-interno rg-hero-foto-wrap rg-capa-crt">
+                <img
+                  src="/artes/hero-vitrine.jpg"
+                  alt="Monitor CRT clássico iluminando cartuchos retrô em estante escura"
+                  className="rg-hero-foto"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="catalogo-filtros" className="rg-painel mb-4">
+        <div className="row g-3 align-items-end">
           <form className="col-md-6" onSubmit={evento => {
             evento.preventDefault()
             alterarFiltro('busca', new FormData(evento.currentTarget).get('busca').trim())
@@ -82,20 +115,27 @@ export default function Catalogo() {
               <button className="btn btn-primary" type="submit">Buscar</button>
             </div>
           </form>
-          <div className="col-md-3">
+          <div className="col-6 col-md-3">
             <label htmlFor="plataforma" className="form-label">Plataforma</label>
             <select id="plataforma" className="form-select" value={idPlataforma} onChange={evento => alterarFiltro('idPlataforma', evento.target.value)}>
               <option value="">Todas</option>
               {opcoes.plataformas.map(plataforma => <option key={plataforma.id} value={plataforma.id}>{plataforma.nome}</option>)}
             </select>
           </div>
-          <div className="col-md-3">
+          <div className="col-6 col-md-3">
             <label htmlFor="genero" className="form-label">Gênero</label>
             <select id="genero" className="form-select" value={idGenero} onChange={evento => alterarFiltro('idGenero', evento.target.value)}>
               <option value="">Todos</option>
               {opcoes.generos.map(genero => <option key={genero.id} value={genero.id}>{genero.nome}</option>)}
             </select>
           </div>
+          {temFiltro && (
+            <div className="col-12">
+              <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setParametros({})}>
+                Limpar filtros
+              </button>
+            </div>
+          )}
         </div>
       </div>
       {erroOpcoes && <MensagemErro mensagem={erroOpcoes} tentarNovamente={() => setTentativaOpcoes(valor => valor + 1)} />}
@@ -104,7 +144,7 @@ export default function Catalogo() {
       ) : resultado && (
         <>
           {resultado.itens.length === 0 ? <EstadoVazio /> : (
-            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 rg-prateleira">
+            <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 rg-grade-jogos">
               {resultado.itens.map(jogo => <div className="col" key={jogo.id}><CardJogo jogo={jogo} /></div>)}
             </div>
           )}

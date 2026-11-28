@@ -1,68 +1,96 @@
 /* ==========================================================================
-   RetroGames — Identidade visual "Prateleira de cartuchos" acima do Bootstrap 5
-   Paleta de alto contraste (WCAG AA >= 4,5:1 em textos, ações e etiquetas).
+   RetroGames — Collector's Console Vault
+   Tema escuro unificado sobre Bootstrap 5.3 (data-bs-theme="dark")
    ========================================================================== */
 
 :root {
-  --rg-plastico: #d4d2d7;
-  --rg-rotulo: #f7f5ef;
-  --rg-tinta: #1f1d24;
-  --rg-tinta-suave: #43404d;
-  --rg-primaria: #4a2c86;
-  --rg-primaria-escura: #382068;
+  --rg-fundo: #100f15;
+  --rg-superficie: #181621;
+  --rg-superficie-elevada: #211e2d;
+  --rg-tinta: #f4f1ea;
+  --rg-tinta-suave: #b4afc2;
+  --rg-primaria: #5f3df0;
+  --rg-primaria-escura: #4b2bd1;
   --rg-etiqueta: #f2691b;
-  --rg-ranhura: #9c9aa3;
-  --rg-perigo: #9b1c26;
-  --rg-perigo-escuro: #7a141c;
-  --rg-sucesso: #1f5c32;
-  --rg-barra: #1f1d24;
+  --rg-borda: #312d3f;
+  --rg-borda-sutil: rgb(255 255 255 / 0.09);
+  --rg-perigo: #d9414e;
+  --rg-perigo-escuro: #b42a37;
+  --rg-sucesso: #2ea85d;
 
   --rg-fonte: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --rg-sombra-cartucho: drop-shadow(0 3px 0 rgb(31 29 36 / 0.32)) drop-shadow(0 10px 14px rgb(31 29 36 / 0.16));
+  --rg-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Sobrescrita das variáveis do Bootstrap */
-  --bs-body-bg: var(--rg-plastico);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Tokens Bootstrap 5.3 dark */
+  --bs-body-bg: var(--rg-fundo);
   --bs-body-color: var(--rg-tinta);
   --bs-body-font-family: var(--rg-fonte);
   --bs-secondary-color: var(--rg-tinta-suave);
+  --bs-tertiary-bg: var(--rg-superficie);
   --bs-primary: var(--rg-primaria);
-  --bs-primary-rgb: 74, 44, 134;
+  --bs-primary-rgb: 95, 61, 240;
   --bs-danger: var(--rg-perigo);
-  --bs-danger-rgb: 155, 28, 38;
-  --bs-danger-text-emphasis: #7a141c;
+  --bs-danger-rgb: 217, 65, 78;
+  --bs-danger-text-emphasis: #ff8f99;
   --bs-success: var(--rg-sucesso);
-  --bs-success-rgb: 31, 92, 50;
-  --bs-link-color: var(--rg-primaria);
-  --bs-link-color-rgb: 74, 44, 134;
-  --bs-link-hover-color: var(--rg-primaria-escura);
-  --bs-link-hover-color-rgb: 56, 32, 104;
-  --bs-border-color: var(--rg-ranhura);
-  --bs-border-radius: 6px;
+  --bs-success-rgb: 46, 168, 93;
+  --bs-success-text-emphasis: #7ce6a3;
+  --bs-link-color: #a894ff;
+  --bs-link-color-rgb: 168, 148, 255;
+  --bs-link-hover-color: #c8bcff;
+  --bs-link-hover-color-rgb: 200, 188, 255;
+  --bs-border-color: var(--rg-borda);
+  --bs-border-radius: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background-color: var(--rg-plastico);
+  background-color: var(--rg-fundo);
   color: var(--rg-tinta);
   font-family: var(--rg-fonte);
   -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
 }
 
 #root {
-  min-height: 100vh;
+  position: relative;
+  min-height: 100dvh;
+}
+
+/* Atmosfera sutil fixa no fundo (não afeta scroll nem layout) */
+.rg-ambiente {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 36rem at 12% -5%, rgb(109 74 255 / 0.14), transparent 65%),
+    radial-gradient(48rem 32rem at 92% 8%, rgb(242 105 27 / 0.09), transparent 60%);
 }
 
 h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   font-family: var(--rg-fonte);
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--rg-tinta);
 }
 
+.rg-mono {
+  font-family: var(--rg-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Foco visível em toda navegação por teclado */
 :focus-visible {
-  outline: 3px solid var(--rg-primaria);
+  outline: 3px solid #ffffff;
   outline-offset: 2px;
 }
 
@@ -71,41 +99,45 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
 .form-check-input:focus,
 .btn:focus-visible,
 .page-link:focus-visible {
-  outline: 3px solid var(--rg-primaria);
+  outline: 3px solid #ffffff;
   outline-offset: 2px;
   box-shadow: none;
   border-color: var(--rg-primaria);
 }
 
-/* ---------- Barra de navegação: o "console" ---------- */
+/* ---------- Barra de navegação ---------- */
 .rg-navbar {
-  background-color: var(--rg-barra);
-  border-bottom: 4px solid var(--rg-primaria);
+  background-color: rgb(16 15 21 / 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rg-borda-sutil);
+  box-shadow: 0 1px 0 rgb(109 74 255 / 0.35);
 }
 
 .rg-navbar .navbar-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   letter-spacing: -0.02em;
-  color: var(--rg-rotulo);
+  color: var(--rg-tinta);
   min-height: 44px;
 }
 
 .rg-navbar .navbar-brand:hover,
 .rg-navbar .navbar-brand:focus {
-  color: var(--rg-rotulo);
+  color: #ffffff;
 }
 
 .rg-navbar .nav-link {
-  color: #e6e4ec;
+  color: var(--rg-tinta-suave);
   font-weight: 600;
   min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  transition: color 160ms ease;
 }
 
 .rg-navbar .nav-link:hover,
@@ -120,56 +152,41 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   text-underline-offset: 6px;
 }
 
-.rg-navbar a:focus-visible,
-.rg-navbar button:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 2px;
-  box-shadow: none;
-}
-
 .rg-contador {
   display: inline-block;
   min-width: 1.45rem;
-  padding: 0.05rem 0.4rem;
+  padding: 0.08rem 0.45rem;
   border-radius: 999px;
-  background-color: var(--rg-rotulo);
-  color: var(--rg-tinta);
-  font-weight: 800;
-  font-size: 0.8rem;
-  line-height: 1.35;
+  background-color: var(--rg-etiqueta);
+  color: #111015;
+  font-family: var(--rg-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.3;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-footer {
-  background-color: var(--rg-barra);
-  color: #d6d4dc;
-  border-top: 3px solid var(--rg-primaria);
-}
-
-/* ---------- Cabeçalho editorial e painéis ---------- */
-.rg-titulo-pagina {
-  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
-  margin-bottom: 0.25rem;
-}
-
-.rg-subtitulo {
+  background-color: #0b0a0f;
   color: var(--rg-tinta-suave);
-  margin-bottom: 1.5rem;
-  font-weight: 600;
+  border-top: 1px solid var(--rg-borda-sutil);
 }
 
-.rg-painel {
-  background-color: var(--rg-rotulo);
-  border: 2px solid var(--rg-ranhura);
-  border-radius: var(--bs-border-radius);
-  padding: 1.25rem;
-  box-shadow: 0 3px 0 rgb(31 29 36 / 0.14);
-}
-
-/* ---------- Botões padronizados ---------- */
+/* ---------- Botões com feedback físico ---------- */
 .btn {
   font-weight: 700;
-  border-width: 2px;
+  border-width: 1.5px;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn:active:not(:disabled),
+.page-link:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -183,10 +200,11 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   --bs-btn-active-border-color: var(--rg-primaria-escura);
   --bs-btn-disabled-bg: var(--rg-primaria);
   --bs-btn-disabled-border-color: var(--rg-primaria);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 
 .btn-outline-primary {
-  --bs-btn-color: var(--rg-primaria);
+  --bs-btn-color: #c5b8ff;
   --bs-btn-border-color: var(--rg-primaria);
   --bs-btn-hover-bg: var(--rg-primaria);
   --bs-btn-hover-border-color: var(--rg-primaria);
@@ -201,281 +219,447 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   --bs-btn-color: #ffffff;
   --bs-btn-hover-bg: var(--rg-perigo-escuro);
   --bs-btn-hover-border-color: var(--rg-perigo-escuro);
-  --bs-btn-active-bg: var(--rg-perigo-escuro);
-  --bs-btn-active-border-color: var(--rg-perigo-escuro);
 }
 
 .btn-outline-danger {
-  --bs-btn-color: var(--rg-perigo);
+  --bs-btn-color: #ff9ba3;
   --bs-btn-border-color: var(--rg-perigo);
   --bs-btn-hover-bg: var(--rg-perigo);
   --bs-btn-hover-border-color: var(--rg-perigo);
   --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-bg: var(--rg-perigo-escuro);
-  --bs-btn-active-border-color: var(--rg-perigo-escuro);
 }
 
-/* ---------- Cartões, formulários e tabelas ---------- */
+/* ---------- Moldura Double-Bezel e painéis ---------- */
+.rg-bezel {
+  background-color: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--rg-borda-sutil);
+  border-radius: 16px;
+  padding: 6px;
+}
+
+.rg-bezel-interno {
+  background-color: var(--rg-superficie);
+  border: 1px solid var(--rg-borda);
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+
+.rg-painel,
 .card {
-  background-color: var(--rg-rotulo);
-  border: 2px solid var(--rg-ranhura);
-  box-shadow: 0 3px 0 rgb(31 29 36 / 0.14);
+  background-color: var(--rg-superficie);
+  border: 1px solid var(--rg-borda);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 10px 28px rgb(0 0 0 / 0.25);
+}
+
+.rg-painel {
+  padding: 1.25rem;
 }
 
 .form-label {
   font-weight: 700;
-  margin-bottom: 0.25rem;
+  color: var(--rg-tinta);
+  margin-bottom: 0.35rem;
 }
 
 .form-control,
 .form-select {
-  background-color: #ffffff;
-  border: 2px solid var(--rg-ranhura);
+  background-color: #12101a;
+  border: 1.5px solid var(--rg-borda);
   color: var(--rg-tinta);
 }
 
+.form-control::placeholder {
+  color: #88829a;
+}
+
+.form-text {
+  color: var(--rg-tinta-suave);
+}
+
 .invalid-feedback {
-  color: var(--rg-perigo-escuro);
+  color: #ff8f99;
   font-weight: 600;
 }
 
 .table {
-  --bs-table-bg: var(--rg-rotulo);
-  --bs-table-striped-bg: #efede6;
-  border-color: var(--rg-ranhura);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgb(255 255 255 / 0.025);
+  border-color: var(--rg-borda);
 }
 
 .table-responsive {
-  background-color: var(--rg-rotulo);
-  border: 2px solid var(--rg-ranhura);
-  border-radius: var(--bs-border-radius);
-  box-shadow: 0 3px 0 rgb(31 29 36 / 0.12);
+  background-color: var(--rg-superficie);
+  border: 1px solid var(--rg-borda);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
 }
 
 .table-responsive > .table {
   margin-bottom: 0;
 }
 
-/* Paginação */
 .pagination {
-  --bs-pagination-bg: var(--rg-rotulo);
-  --bs-pagination-border-color: var(--rg-ranhura);
-  --bs-pagination-color: var(--rg-primaria);
-  --bs-pagination-hover-color: var(--rg-primaria-escura);
-  --bs-pagination-hover-bg: #eae6f5;
+  --bs-pagination-bg: var(--rg-superficie);
+  --bs-pagination-border-color: var(--rg-borda);
+  --bs-pagination-color: var(--rg-tinta);
+  --bs-pagination-hover-color: #ffffff;
+  --bs-pagination-hover-bg: var(--rg-superficie-elevada);
   --bs-pagination-active-bg: var(--rg-primaria);
   --bs-pagination-active-border-color: var(--rg-primaria);
+  --bs-pagination-disabled-bg: #14121c;
+  --bs-pagination-disabled-color: #6a657a;
 }
 
 /* ==========================================================================
-   Prateleira de cartuchos (Catálogo)
+   Hero Showcase (Catálogo)
    ========================================================================== */
-.rg-prateleira {
-  --bs-gutter-x: 1.5rem;
-  --bs-gutter-y: 2.5rem;
+.rg-hero {
+  background: linear-gradient(145deg, #1b1827 0%, #14121c 100%);
+  border: 1px solid var(--rg-borda);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 20px 44px rgb(0 0 0 / 0.38);
 }
 
-.rg-prateleira > .col {
+@media (min-width: 992px) {
+  .rg-hero {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.rg-eyebrow {
+  display: inline-block;
+  font-family: var(--rg-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff9c66;
+  background-color: rgb(242 105 27 / 0.14);
+  border: 1px solid rgb(242 105 27 / 0.32);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.rg-hero-titulo {
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+}
+
+.rg-hero-sub {
+  color: var(--rg-tinta-suave);
+  font-size: 1.02rem;
+  max-width: 48ch;
+}
+
+.rg-hero-foto-wrap {
   position: relative;
-  padding-bottom: 1.15rem;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
 }
 
-.rg-prateleira > .col::after {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0;
-  height: 10px;
-  background-color: var(--rg-tinta);
-  border-top: 3px solid var(--rg-ranhura);
-  border-radius: 2px;
+.rg-hero-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.rg-jogo {
+/* ==========================================================================
+   Cards de Jogo — Cartucho Colecionável com Arte Real
+   ========================================================================== */
+.rg-grade-jogos {
+  --bs-gutter-x: 1.35rem;
+  --bs-gutter-y: 1.75rem;
+}
+
+.rg-card-jogo {
   position: relative;
-  max-width: 310px;
-  margin-inline: auto;
   height: 100%;
   display: flex;
   flex-direction: column;
+  background-color: var(--rg-superficie);
+  border: 1px solid var(--rg-borda);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 10px 24px rgb(0 0 0 / 0.28);
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 220ms var(--ease-out);
+  animation: rg-cartao-entrada 280ms var(--ease-out) backwards;
 }
 
-.rg-cartucho {
+.rg-grade-jogos > .col:nth-child(2) .rg-card-jogo { animation-delay: 35ms; }
+.rg-grade-jogos > .col:nth-child(3) .rg-card-jogo { animation-delay: 70ms; }
+.rg-grade-jogos > .col:nth-child(4) .rg-card-jogo { animation-delay: 105ms; }
+.rg-grade-jogos > .col:nth-child(5) .rg-card-jogo { animation-delay: 140ms; }
+.rg-grade-jogos > .col:nth-child(6) .rg-card-jogo { animation-delay: 175ms; }
+.rg-grade-jogos > .col:nth-child(7) .rg-card-jogo { animation-delay: 210ms; }
+.rg-grade-jogos > .col:nth-child(8) .rg-card-jogo { animation-delay: 245ms; }
+.rg-grade-jogos > .col:nth-child(n+9) .rg-card-jogo { animation-delay: 260ms; }
+
+@keyframes rg-cartao-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rg-capa-moldura {
   position: relative;
-  aspect-ratio: 5 / 4.2;
-  filter: var(--rg-sombra-cartucho);
-  transition: transform 200ms ease-out;
+  border-radius: 9px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: #0e0d13;
+  border: 1px solid var(--rg-borda-sutil);
 }
 
-.rg-cartucho-casca {
+.rg-capa-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms var(--ease-out);
+}
+
+/* Scanline CRT ultra-discreta sobre a arte */
+.rg-capa-crt::after {
+  content: "";
   position: absolute;
   inset: 0;
-  background:
-    repeating-linear-gradient(90deg, var(--rg-ranhura) 0 3px, transparent 3px 9px) top 6% center / 70% 9% no-repeat,
-    linear-gradient(180deg, #dfdde3 0%, #c8c6ce 45%, #b6b4bd 100%);
-  clip-path: polygon(0 6%, 6% 0, 94% 0, 100% 6%, 100% 100%, 0 100%);
-  border-radius: 4px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.14) 2px 3px
+  );
+  opacity: 0.45;
 }
 
-.rg-cartucho-rotulo {
-  position: absolute;
-  top: 21%;
-  left: 8.5%;
-  right: 8.5%;
-  bottom: 14%;
-  background-color: var(--rg-rotulo);
-  border-radius: 3px;
-  box-shadow: inset 0 0 0 2px rgb(31 29 36 / 0.14);
-  padding: 0.7rem 0.8rem;
+.rg-card-corpo {
+  padding: 0.85rem 0.55rem 0.5rem;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  flex-grow: 1;
 }
 
-.rg-cartucho-plataforma {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--rg-primaria);
+.rg-card-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.rg-plataforma-tag {
+  font-family: var(--rg-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0 0 0.25rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: #c8bcff;
+  background-color: rgb(109 74 255 / 0.18);
+  border: 1px solid rgb(109 74 255 / 0.35);
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
 }
 
-.rg-cartucho-nome {
-  font-size: 1.15rem;
+.rg-ano-condicao {
+  font-family: var(--rg-mono);
+  font-size: 0.74rem;
+  color: var(--rg-tinta-suave);
+  white-space: nowrap;
+}
+
+.rg-card-titulo {
+  font-size: 1.08rem;
   font-weight: 800;
-  line-height: 1.1;
-  margin: 0;
+  line-height: 1.2;
+  margin: 0 0 0.45rem;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.rg-cartucho-nome a {
+.rg-card-titulo a {
   color: var(--rg-tinta);
   text-decoration: none;
 }
 
-.rg-cartucho-nome a:focus-visible {
+.rg-card-titulo a:focus-visible {
   outline: none;
 }
 
-.rg-jogo:has(.stretched-link:focus-visible) .rg-cartucho {
-  outline: 3px solid var(--rg-primaria);
-  outline-offset: 6px;
-  border-radius: 6px;
+.rg-card-jogo:has(.stretched-link:focus-visible) {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
 
-.rg-cartucho-meta {
-  margin: auto 0 0;
+.rg-card-rodape {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rg-borda-sutil);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rg-card-generos {
   font-size: 0.82rem;
-  font-weight: 600;
   color: var(--rg-tinta-suave);
-}
-
-/* Etiqueta de preço laranja retrô (contraste tinta/laranja > 5,4:1) */
-.rg-etiqueta {
-  position: absolute;
-  right: -6px;
-  bottom: -4px;
   margin: 0;
-  background-color: var(--rg-etiqueta);
-  color: var(--rg-tinta);
-  font-weight: 800;
-  font-size: 1rem;
-  padding: 0.28rem 0.65rem 0.28rem 1.1rem;
-  border-radius: 3px;
-  transform: rotate(-3deg);
-  box-shadow: 0 2px 0 rgb(31 29 36 / 0.35);
-  transition: transform 200ms ease-out;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.rg-etiqueta::before {
-  content: "";
-  position: absolute;
-  left: 0.4rem;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background-color: var(--rg-tinta);
-  opacity: 0.6;
+/* Etiqueta de preço retrô laranja (tinta escura #111015 sobre #f2691b: contraste ~6.8:1) */
+.rg-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  background-color: var(--rg-etiqueta);
+  color: #111015;
+  font-family: var(--rg-mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.24rem 0.58rem;
+  border-radius: 5px;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.45);
+  white-space: nowrap;
 }
 
-/* Carimbo de esgotado */
+.rg-etiqueta-grande {
+  font-size: 1.45rem;
+  padding: 0.42rem 0.95rem;
+}
+
 .rg-carimbo {
   position: absolute;
-  top: 8%;
-  right: 4%;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
   margin: 0;
-  padding: 0.1rem 0.45rem;
-  border: 2px solid var(--rg-perigo);
-  color: var(--rg-perigo);
-  background-color: var(--rg-rotulo);
-  font-weight: 800;
-  font-size: 0.72rem;
+  padding: 0.18rem 0.5rem;
+  border: 1.5px solid #ff8f99;
+  color: #ffffff;
+  background-color: rgb(155 28 38 / 0.92);
+  font-family: var(--rg-mono);
+  font-weight: 700;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transform: rotate(3deg);
+  border-radius: 4px;
 }
 
-.rg-jogo-generos {
-  margin: 0.85rem 0 0;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--rg-tinta-suave);
-  text-align: center;
-}
-
-@media (hover: hover) {
-  .rg-jogo:hover .rg-cartucho {
+@media (hover: hover) and (pointer: fine) {
+  .rg-card-jogo:hover {
     transform: translateY(-6px);
+    border-color: rgb(109 74 255 / 0.65);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 18px 34px rgb(0 0 0 / 0.48);
   }
 
-  .rg-jogo:hover .rg-etiqueta {
-    transform: rotate(-5deg);
+  .rg-card-jogo:hover .rg-capa-img {
+    transform: scale(1.04);
   }
 }
 
-/* ---------- Estados padronizados: carregando, erro e vazio ---------- */
+/* ---------- Detalhe do jogo: vitrine com inclinação 3D no desktop ---------- */
+.rg-detalhe-capa-palco {
+  perspective: 900px;
+}
+
+.rg-detalhe-capa {
+  border-radius: 16px;
+  padding: 10px;
+  background-color: var(--rg-superficie-elevada);
+  border: 1px solid var(--rg-borda);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 22px 46px rgb(0 0 0 / 0.45);
+  transition: transform 240ms var(--ease-out);
+  will-change: transform;
+}
+
+.rg-detalhe-capa .rg-capa-moldura {
+  border-radius: 10px;
+}
+
+/* ---------- Estados padronizados ---------- */
 .rg-estado {
   display: flex;
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background-color: var(--rg-rotulo);
-  border: 2px solid var(--rg-ranhura);
-  border-radius: var(--bs-border-radius);
+  background-color: var(--rg-superficie);
+  border: 1px solid var(--rg-borda);
+  border-radius: 12px;
   margin-bottom: 1.25rem;
-  box-shadow: 0 3px 0 rgb(31 29 36 / 0.12);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .rg-estado {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
 }
 
 .rg-estado-erro {
   border-color: var(--rg-perigo);
-  border-left-width: 7px;
+  border-left-width: 6px;
+}
+
+.rg-estado-sucesso {
+  border-color: var(--rg-sucesso);
+  border-left-width: 6px;
+}
+
+.rg-estado-atencao {
+  border-color: var(--rg-etiqueta);
+  border-left-width: 6px;
 }
 
 .rg-estado-icone {
   flex: 0 0 auto;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.2rem;
+  height: 2.2rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   background-color: var(--rg-perigo);
   color: #ffffff;
+}
+
+.rg-estado-sucesso .rg-estado-icone {
+  background-color: var(--rg-sucesso);
+}
+
+.rg-estado-atencao .rg-estado-icone {
+  background-color: var(--rg-etiqueta);
+  color: #111015;
 }
 
 .rg-estado-vazio {
   flex-direction: column;
   text-align: center;
-  padding: 2rem 1.25rem;
+  padding: 2.25rem 1.25rem;
   color: var(--rg-tinta-suave);
 }
 
@@ -502,14 +686,48 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   50% { opacity: 1; }
 }
 
+.rg-ficha dt {
+  color: var(--rg-tinta-suave);
+  font-weight: 600;
+}
+
+.rg-ficha dd {
+  font-weight: 700;
+}
+
+.rg-descricao {
+  max-width: 65ch;
+  color: var(--rg-tinta-suave);
+  line-height: 1.65;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rg-cartucho,
-  .rg-etiqueta {
-    transition: none;
+  html {
+    scroll-behavior: auto;
   }
 
-  .rg-jogo:hover .rg-cartucho,
-  .rg-jogo:hover .rg-etiqueta {
+  .rg-card-jogo {
+    animation: rg-fade-simples 200ms ease;
+    transition: border-color 160ms ease;
+  }
+
+  .rg-card-jogo:hover {
+    transform: none;
+  }
+
+  .rg-card-jogo:hover .rg-capa-img {
+    transform: none;
+  }
+
+  .rg-detalhe-capa,
+  .rg-estado,
+  .btn,
+  .page-link {
+    transition: opacity 160ms ease, background-color 160ms ease;
+  }
+
+  .btn:active:not(:disabled),
+  .page-link:active:not(:disabled) {
     transform: none;
   }
 
@@ -517,4 +735,9 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
     animation: none;
     opacity: 0.85;
   }
+}
+
+@keyframes rg-fade-simples {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

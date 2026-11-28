@@ -1,4 +1,4 @@
-export function Carregando({ mensagem = 'Carregando...' }) {
+export function Carregando({ mensagem = 'Carregando...', texto }) {
   return (
     <div className="rg-estado justify-content-center py-4" role="status" aria-live="polite">
       <span className="rg-carregando-barras" aria-hidden="true">
@@ -7,20 +7,22 @@ export function Carregando({ mensagem = 'Carregando...' }) {
         <span />
         <span />
       </span>
-      <span className="fw-semibold">{mensagem}</span>
+      <span className="fw-semibold">{texto || mensagem}</span>
     </div>
   )
 }
 
-export function MensagemErro({ mensagem, tentarNovamente }) {
+export function MensagemErro({ mensagem, tentarNovamente, aoTentarNovamente }) {
+  if (!mensagem) return null
+  const acao = tentarNovamente || aoTentarNovamente
+
   return (
     <div className="rg-estado rg-estado-erro" role="alert">
       <span className="rg-estado-icone" aria-hidden="true">!</span>
       <div className="flex-grow-1">
         <p className="mb-0 fw-semibold">{mensagem}</p>
-        {tentarNovamente && (
-          <button type="button" className="btn btn-outline-danger btn-sm mt-2"
-            onClick={tentarNovamente}>
+        {acao && (
+          <button type="button" className="btn btn-outline-danger btn-sm mt-2" onClick={acao}>
             Tentar novamente
           </button>
         )}
@@ -29,15 +31,16 @@ export function MensagemErro({ mensagem, tentarNovamente }) {
   )
 }
 
-export function EstadoVazio({ mensagem = 'Nenhum jogo encontrado.' }) {
+export function EstadoVazio({ mensagem = 'Nenhum jogo encontrado.', titulo, children }) {
   return (
     <div className="rg-estado rg-estado-vazio" role="status">
-      <svg width="40" height="40" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="2" y="3" width="24" height="22" rx="3" fill="#eeece7" stroke="#c9c6be" strokeWidth="1.5" />
-        <rect x="6" y="6" width="16" height="2.5" rx="1" fill="#c9c6be" />
-        <rect x="6" y="11" width="16" height="10" rx="1.5" fill="#faf9f6" stroke="#c9c6be" />
+      <svg width="42" height="42" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="24" height="22" rx="3" fill="#211e2d" stroke="#3d3752" strokeWidth="1.5" />
+        <rect x="6" y="6" width="16" height="2.5" rx="1" fill="#4f486b" />
+        <rect x="6" y="11" width="16" height="10" rx="1.5" fill="#181621" stroke="#3d3752" />
       </svg>
-      <p className="mb-0 fw-semibold">{mensagem}</p>
+      <p className="mb-0 fw-semibold">{titulo || mensagem}</p>
+      {children}
     </div>
   )
 }
