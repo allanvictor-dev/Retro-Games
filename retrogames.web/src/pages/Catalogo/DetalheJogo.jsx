@@ -58,21 +58,27 @@ export default function DetalheJogo() {
       ) : jogo && (
         <article className="row g-4 g-lg-5 align-items-start">
           <div className="col-12 col-md-5 rg-detalhe-palco">
-            <div
-              ref={cartuchoRef}
-              className={`rg-cartucho rg-cartucho-detalhe rg-console-${obterFormatoConsole(jogo.nomePlataforma)}`}
-              onMouseMove={inclinarCartucho}
-              onMouseLeave={resetarCartucho}
-            >
-              <div className="rg-label-janela">
-                <img
-                  src={obterArteJogo(jogo)}
-                  alt={`Arte de capa do jogo ${jogo.nome}`}
-                  className="rg-label-img"
-                />
-                {esgotado && <p className="rg-carimbo">Esgotado</p>}
+            <div className="rg-detalhe-estante">
+              <div
+                ref={cartuchoRef}
+                className={`rg-cartucho rg-cartucho-detalhe rg-console-${obterFormatoConsole(jogo.nomePlataforma)}`}
+                onMouseMove={inclinarCartucho}
+                onMouseLeave={resetarCartucho}
+              >
+                <div className="rg-label-janela">
+                  <img
+                    src={obterArteJogo(jogo)}
+                    alt={`Arte de capa do jogo ${jogo.nome}`}
+                    className="rg-label-img"
+                  />
+                  {esgotado && <p className="rg-carimbo">Esgotado</p>}
+                </div>
+                {obterFormatoConsole(jogo.nomePlataforma) === 'snes' && (
+                  <div className="rg-cartucho-sulco" aria-hidden="true" />
+                )}
               </div>
-              <div className="mt-3">
+
+              <div className="rg-prateleira-tabua">
                 <div className="rg-plaquinha">
                   <span className="rg-console-badge">{jogo.nomePlataforma}</span>
                   <div className="d-flex justify-content-between align-items-center rg-mono small">

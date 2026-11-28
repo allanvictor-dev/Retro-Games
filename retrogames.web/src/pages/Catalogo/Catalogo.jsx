@@ -72,10 +72,10 @@ export default function Catalogo() {
     <>
       <section className="rg-hero-a mb-4">
         <div className="row g-4 align-items-center">
-          <div className="col-12 col-lg-6">
+          <div className="col-12 col-lg-7">
             <h1 className="rg-hero-a-titulo mb-3">Acervo de cartuchos clássicos</h1>
             <p className="rg-hero-a-sub mb-4">
-              Edições originais testadas, rótulos preservados e entrega para colecionadores.
+              Edições originais testadas, rótulos preservados e envio para colecionadores.
             </p>
             <div className="d-flex flex-wrap align-items-center gap-3">
               <a href="#catalogo-filtros" className="btn btn-primary text-uppercase px-4 py-2">
@@ -88,7 +88,7 @@ export default function Catalogo() {
               )}
             </div>
           </div>
-          <div className="col-12 col-lg-6">
+          <div className="col-12 col-lg-5">
             <div className="rg-hero-a-foto">
               <img
                 src="/artes/hero-vitrine.jpg"
