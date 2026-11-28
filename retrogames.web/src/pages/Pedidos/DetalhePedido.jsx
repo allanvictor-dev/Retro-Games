@@ -99,7 +99,7 @@ function ConsultaPedido({ id }) {
           <p className="fs-4 fw-bold text-end">Total: {formatarPreco(pedido.valorTotal)}</p>
         </>
       )}
-      <Link className="btn btn-outline-secondary" to="/meus-pedidos">Voltar aos meus pedidos</Link>
+      <Link className="btn btn-outline-secondary mt-3" to="/meus-pedidos">Voltar aos meus pedidos</Link>
     </>
   )
 }

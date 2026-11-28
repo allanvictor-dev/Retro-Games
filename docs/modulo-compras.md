@@ -2,7 +2,7 @@
 
 ## 1. Escopo
 
-A API permite cadastrar clientes, finalizar compras, consultar pedidos e administrar suas situações e os gêneros do catálogo. As consultas do cliente fazem parte da entrega da task #17. O contrato abaixo considera essa implementação junto ao restante do backend.
+A API e o frontend implementam o módulo completo de compras: cadastro de clientes, carrinho por usuário, finalização de pedidos, consulta de histórico e detalhe do pedido, gestão de situações e manutenção de gêneros do catálogo.
 
 ## 2. Tabelas e relacionamentos
 
@@ -89,8 +89,8 @@ As chamadas de apoio consultaram jogos disponíveis, autenticaram o administrado
 | Requisito | Entrega | Evidência |
 | --- | --- | --- |
 | C01 — Cadastro de cliente | Cadastro autenticado por cookie, perfil Cliente e e-mail único | AutenticacaoController e AutenticacaoService. Swagger 201/0 e 409/106. |
-| C02 — Menu por perfil | O backend fornece a identidade e o perfil em `/api/Autenticacao/eu`. O menu responsivo tem acompanhamento próprio no frontend. | AutenticacaoController e [task de interface #21](https://github.com/allanvictor-dev/Retro-Games/issues/21). |
-| C03 — Carrinho | A API recebe os itens na finalização. A persistência do carrinho no navegador pertence ao frontend. | InserirPedidoRequestValidator e [task de carrinho #25](https://github.com/allanvictor-dev/Retro-Games/issues/25). |
+| C02 — Menu por perfil | Menu responsivo no `Layout.jsx` separando Visitante, Cliente (`Carrinho` e `Meus pedidos`) e Administrador (`Administração`), com identidade via `/api/Autenticacao/eu` | `AutenticacaoController` e `Layout.jsx` (issue #21). |
+| C03 — Carrinho | Carrinho por usuário no `localStorage` (`CarrinhoProvider.jsx`) e validação dos itens no `PedidoService` | `InserirPedidoRequestValidator` e `Carrinho.jsx` (issue #25). |
 | C04 — Finalizar compra | Pedido, itens, preço pago e baixa de estoque em transação | PedidoService.InserirAsync. Swagger 201/0, 400/110 e 409/111. |
 | C05 — Meus pedidos | Listagem exclusiva da sessão em ordem cronológica inversa | PedidoRepository.ListarPorUsuarioAsync e PedidoService.ListarMeusAsync. Swagger com dois clientes. |
 | C06 — Detalhe | Consulta pelo dono ou administrador | PedidoService.BuscarPorIdAsync. Swagger 200/0, 404/109 e 403/113. |

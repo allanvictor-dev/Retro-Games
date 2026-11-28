@@ -22,22 +22,19 @@ O projeto aplica conceitos de APIs REST, programação em camadas, bancos de dad
 
 ## Funcionalidades
 
-### Catálogo público
+### Catálogo público e compras
 
 - Listagem de jogos com busca textual, filtros por plataforma e gênero e paginação.
 - Página de detalhes de cada jogo.
-- Consulta de plataformas, gêneros e condições dos jogos.
+- Cadastro e login de clientes com sessão em cookie `HttpOnly` (`SameSite=Strict`).
+- Carrinho persistido no navegador por usuário autenticado, finalização de pedido com baixa de estoque em transação e consulta a **Meus pedidos** e detalhes do pedido.
 
 ### Administração e autenticação
 
-Recursos implementados na API:
-
-- Cadastro, alteração e exclusão lógica de jogos e plataformas.
-- Associação de jogos a gêneros.
-- Login, logout e consulta do usuário autenticado.
-- Controle de acesso às operações administrativas.
-
-O frontend atende ao catálogo público e possui infraestrutura de autenticação. A interface administrativa ainda está em desenvolvimento.
+- Cadastro, alteração e exclusão lógica de jogos com associação a gêneros (`N:N`).
+- Cadastro, alteração e exclusão de plataformas e gêneros.
+- Listagem de pedidos com filtro por situação e atualização de situação (`Pendente`, `Pago`, `Enviado`, `Cancelado`).
+- Login, logout, consulta do usuário autenticado e controle de acesso por perfil (`Administrador` e `Cliente`).
 
 ## Tecnologias
 
@@ -163,16 +160,22 @@ Principais recursos disponíveis:
 
 | Método | Endpoint | Descrição |
 | --- | --- | --- |
-| GET | /api/Jogo | Listar jogos |
-| GET | /api/Jogo/{id} | Consultar detalhes |
-| POST / PUT / DELETE | /api/Jogo (ou /{id}) | Manutenção de jogos |
-| GET | /api/Plataforma | Listar plataformas |
-| POST / PUT / DELETE | /api/Plataforma (ou /{id}) | Manutenção de plataformas |
-| GET | /api/Genero | Listar gêneros |
-| GET | /api/CondicaoJogo | Listar condições |
-| POST | /api/Autenticacao/login | Autenticar usuário |
-| POST | /api/Autenticacao/logout | Encerrar sessão |
-| GET | /api/Autenticacao/eu | Consultar sessão |
+| GET | `/api/Jogo` e `/api/Jogo/{id}` | Listar e consultar jogos |
+| POST / PUT / DELETE | `/api/Jogo` (ou `/{id}`) | Manutenção e desativação lógica de jogos (Administrador) |
+| GET | `/api/Plataforma` | Listar plataformas |
+| POST / PUT / DELETE | `/api/Plataforma` (ou `/{id}`) | Manutenção de plataformas (Administrador) |
+| GET | `/api/Genero` e `/api/Genero/{id}` | Listar e consultar gêneros |
+| POST / PUT / DELETE | `/api/Genero` (ou `/{id}`) | Manutenção de gêneros (Administrador) |
+| GET | `/api/CondicaoJogo` | Listar condições dos jogos |
+| POST | `/api/Autenticacao/cadastrar` | Cadastrar cliente e iniciar sessão |
+| POST | `/api/Autenticacao/login` | Autenticar usuário |
+| POST | `/api/Autenticacao/logout` | Encerrar sessão |
+| GET | `/api/Autenticacao/eu` | Consultar usuário autenticado |
+| POST | `/api/Pedido` | Finalizar compra e baixar estoque |
+| GET | `/api/Pedido/meus` | Listar pedidos do cliente autenticado |
+| GET | `/api/Pedido/{id}` | Detalhar pedido (dono ou Administrador) |
+| GET / PUT | `/api/Pedido` e `/api/Pedido/{id}/situacao` | Listar pedidos e alterar situação (Administrador) |
+| GET | `/api/SituacaoPedido` | Listar situações de pedido (Administrador) |
 
 As operações de manutenção exigem autorização de administrador. Consulte o Swagger em ambiente de desenvolvimento para os parâmetros e corpos das requisições.
 

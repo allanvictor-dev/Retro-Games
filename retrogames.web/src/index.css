@@ -345,6 +345,18 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
   margin-bottom: 0;
 }
 
+.table .table-responsive {
+  box-shadow: none;
+  border-width: 1px;
+}
+
+.alert {
+  border: 2px solid var(--rg-tinta);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--rg-tinta);
+  font-weight: 600;
+}
+
 .pagination {
   --bs-pagination-bg: var(--rg-creme);
   --bs-pagination-border-color: var(--rg-tinta);
