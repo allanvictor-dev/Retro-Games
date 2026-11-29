@@ -1,3 +1,41 @@
+const CAPAS_POR_JOGO = {
+  'advance wars': '/capas/advance-wars.jpg',
+  'castlevania: symphony of the night': '/capas/castlevania-symphony-of-the-night.jpg',
+  'chrono trigger': '/capas/chrono-trigger.jpg',
+  'crash bandicoot': '/capas/crash-bandicoot.png',
+  'crash bandicoot 3: warped': '/capas/crash-bandicoot-3-warped.jpg',
+  'donkey kong country': '/capas/donkey-kong-country.png',
+  'final fantasy vii': '/capas/final-fantasy-vii.jpg',
+  'god of war': '/capas/god-of-war.jpg',
+  'golden axe': '/capas/golden-axe.png',
+  'goldeneye 007': '/capas/goldeneye-007.jpg',
+  'gran turismo 2': '/capas/gran-turismo-2.jpg',
+  'mario kart 64': '/capas/mario-kart-64.jpg',
+  'metal gear solid': '/capas/metal-gear-solid.png',
+  'metal slug x': '/capas/metal-slug-x.jpg',
+  'mortal kombat ii': '/capas/mortal-kombat-ii.png',
+  'nights into dreams': '/capas/nights-into-dreams.jpg',
+  'panzer dragoon saga': '/capas/panzer-dragoon-saga.jpg',
+  'pokemon emerald': '/capas/pokemon-emerald.jpg',
+  'pokemon red': '/capas/pokemon-red.webp',
+  'pokemon stadium': '/capas/pokemon-stadium.jpg',
+  'resident evil 2': '/capas/resident-evil-2.png',
+  'shadow of the colossus': '/capas/shadow-of-the-colossus.jpg',
+  'sonic the hedgehog': '/capas/sonic-the-hedgehog.jpg',
+  'sonic the hedgehog 2': '/capas/sonic-the-hedgehog-2.jpg',
+  'street fighter ii turbo': '/capas/street-fighter-ii-turbo.png',
+  'streets of rage 2': '/capas/streets-of-rage-2.jpg',
+  'super mario 64': '/capas/super-mario-64.png',
+  'super mario world': '/capas/super-mario-world.png',
+  'super metroid': '/capas/super-metroid.jpg',
+  'tekken 3': '/capas/tekken-3.jpg',
+  tetris: '/capas/tetris.jpg',
+  'the king of fighters 98': '/capas/the-king-of-fighters-98.jpg',
+  'the legend of zelda: a link to the past': '/capas/the-legend-of-zelda-a-link-to-the-past.jpg',
+  'the legend of zelda: links awakening': '/capas/the-legend-of-zelda-links-awakening.png',
+  'the legend of zelda: ocarina of time': '/capas/the-legend-of-zelda-ocarina-of-time.jpg',
+}
+
 const ARTES_POR_GENERO = {
   acao: '/artes/acao.jpg',
   aventura: '/artes/aventura.jpg',
@@ -20,6 +58,9 @@ function normalizar(valor) {
 }
 
 export function obterArteJogo(jogo) {
+  const capaJogo = CAPAS_POR_JOGO[normalizar(jogo?.nome)]
+  if (capaJogo) return capaJogo
+
   const lista = Array.isArray(jogo?.generos) ? jogo.generos : []
   const candidatas = lista
     .map(item => normalizar(typeof item === 'string' ? item : item?.nome))
