@@ -39,6 +39,89 @@
   --bs-border-radius: 6px;
 }
 
+[data-tema="dark"] {
+  --rg-plastico: #15141b;
+  --rg-plastico-escuro: #2c2938;
+  --rg-creme: #1f1d28;
+  --rg-tinta: #f0eee6;
+  --rg-tinta-suave: #b8b4c4;
+  --rg-laranja: #e05a1b;
+  --rg-laranja-vivo: #f06d2e;
+  --rg-laranja-escuro: #c8440a;
+  --rg-perigo: #d9414c;
+  --rg-perigo-escuro: #f0717a;
+  --rg-sucesso: #3ca361;
+
+  --bs-body-bg: var(--rg-plastico);
+  --bs-body-color: var(--rg-tinta);
+  --bs-secondary-color: var(--rg-tinta-suave);
+  --bs-link-color: #ff8d57;
+  --bs-link-color-rgb: 255, 141, 87;
+  --bs-link-hover-color: #ffd1ba;
+  --bs-link-hover-color-rgb: 255, 209, 186;
+  --bs-border-color: #3d394d;
+  --bs-danger-text-emphasis: #ff949c;
+  --bs-success-text-emphasis: #7de2a1;
+}
+
+[data-tema="dark"] body {
+  background-color: var(--rg-plastico);
+  background-image:
+    radial-gradient(rgb(240 238 230 / 0.05) 1px, transparent 0),
+    linear-gradient(180deg, #181620 0%, #111017 100%);
+}
+
+[data-tema="dark"] .rg-navbar {
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.4);
+}
+
+[data-tema="dark"] .rg-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+[data-tema="dark"] .rg-dropdown .dropdown-item:hover,
+[data-tema="dark"] .rg-dropdown .dropdown-item:focus {
+  background-color: #2c2938;
+  color: var(--rg-tinta);
+}
+
+[data-tema="dark"] .form-control,
+[data-tema="dark"] .form-select {
+  background-color: #14131c;
+  color: var(--rg-tinta);
+}
+
+[data-tema="dark"] .table {
+  --bs-table-bg: var(--rg-creme);
+  --bs-table-color: var(--rg-tinta);
+  --bs-table-striped-bg: #262332;
+  --bs-table-striped-color: var(--rg-tinta);
+  --bs-table-hover-bg: #2e2a3d;
+  --bs-table-hover-color: var(--rg-tinta);
+}
+
+[data-tema="dark"] .rg-painel,
+[data-tema="dark"] .card,
+[data-tema="dark"] .table-responsive,
+[data-tema="dark"] .rg-hero-a,
+[data-tema="dark"] .rg-filtros-segmentados,
+[data-tema="dark"] .rg-dropdown,
+[data-tema="dark"] .alert {
+  box-shadow: 4px 4px 0 #09080d;
+}
+
+[data-tema="dark"] .btn-primary,
+[data-tema="dark"] .btn-danger {
+  box-shadow: 3px 3px 0 #09080d;
+}
+
+.rg-btn-tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: clip;

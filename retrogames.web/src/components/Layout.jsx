@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAutenticacao } from '../hooks/useAutenticacao.js'
 import { useCarrinho } from '../hooks/useCarrinho.js'
+import { useTema } from '../hooks/useTema.js'
 
 export default function Layout() {
   const { usuario, carregando, estaAutenticado, ehAdministrador, sair } = useAutenticacao()
   const { quantidadeTotal } = useCarrinho()
+  const { ehEscuro, alternarTema } = useTema()
   const navigate = useNavigate()
   const location = useLocation()
   const [menuAberto, setMenuAberto] = useState(false)
@@ -81,23 +83,61 @@ export default function Layout() {
               )}
             </div>
             {/* Enquanto a sessão é consultada, não se sabe se mostra Entrar ou Sair. */}
-            {!carregando && (
-              <div className="navbar-nav ms-lg-auto align-items-lg-center">
-                {estaAutenticado ? (
+            <div className="navbar-nav ms-lg-auto align-items-lg-center gap-2">
+              {!carregando && (
+                estaAutenticado ? (
                   <>
-                    <span className="navbar-text text-truncate me-lg-3"
+                    <span className="navbar-text text-truncate me-lg-1"
                       style={{ maxWidth: '15rem' }} title={usuario.nome}>
                       Olá, {usuario.nome}
                     </span>
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary btn-sm rg-btn-tema my-2 my-lg-0 align-self-start align-self-lg-auto"
+                      onClick={alternarTema}
+                      aria-label={ehEscuro ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+                      title={ehEscuro ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+                    >
+                      {ehEscuro ? (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="4" />
+                          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                      ) : (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                      )}
+                    </button>
                     <button type="button"
                       className="btn btn-outline-secondary btn-sm my-2 my-lg-0 align-self-start align-self-lg-auto"
                       onClick={encerrarSessao}>Sair</button>
                   </>
                 ) : (
-                  <NavLink className="nav-link" to="/login" onClick={fecharMenuMovel}>Entrar</NavLink>
-                )}
-              </div>
-            )}
+                  <>
+                    <NavLink className="nav-link" to="/login" onClick={fecharMenuMovel}>Entrar</NavLink>
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary btn-sm rg-btn-tema my-2 my-lg-0 align-self-start align-self-lg-auto"
+                      onClick={alternarTema}
+                      aria-label={ehEscuro ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+                      title={ehEscuro ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+                    >
+                      {ehEscuro ? (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="4" />
+                          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                      ) : (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                      )}
+                    </button>
+                  </>
+                )
+              )}
+            </div>
           </div>
         </div>
       </nav>
