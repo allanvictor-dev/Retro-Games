@@ -2,7 +2,7 @@
 
 # RetroGames
 
-**Catálogo web e administração de jogos retrô usados**
+**Loja virtual de jogos retrô usados e administração do acervo**
 
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![C%23](https://img.shields.io/badge/C%23-Backend-239120)
@@ -10,13 +10,13 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
 
-[Sobre](#sobre-o-projeto) • [Funcionalidades](#funcionalidades) • [Arquitetura](#arquitetura) • [Execução](#como-executar) • [Testes](#testes)
+[Sobre](#sobre-o-projeto) • [Funcionalidades](#funcionalidades) • [Arquitetura](#arquitetura) • [Execução](#como-executar) • [Testes](#testes) • [Integrantes](#integrantes-do-grupo)
 
 </div>
 
 ## Sobre o projeto
 
-O RetroGames é uma aplicação web full stack desenvolvida como projeto acadêmico de desenvolvimento web. Seu objetivo é disponibilizar um catálogo de jogos retrô usados e permitir a manutenção dos produtos e plataformas por administradores.
+O RetroGames é uma aplicação web full stack desenvolvida como projeto acadêmico de desenvolvimento web. Seu objetivo é disponibilizar um catálogo de jogos retrô usados, permitir que clientes realizem compras e acompanhem seus pedidos e oferecer aos administradores ferramentas para gerenciar o acervo e os pedidos.
 
 O projeto aplica conceitos de APIs REST, programação em camadas, bancos de dados relacionais, autenticação, validação de dados e integração entre frontend e backend.
 
@@ -27,7 +27,9 @@ O projeto aplica conceitos de APIs REST, programação em camadas, bancos de dad
 - Listagem de jogos com busca textual, filtros por plataforma e gênero e paginação.
 - Página de detalhes de cada jogo.
 - Cadastro e login de clientes com sessão em cookie `HttpOnly` (`SameSite=Strict`).
-- Carrinho persistido no navegador por usuário autenticado, finalização de pedido com baixa de estoque em transação e consulta a **Meus pedidos** e detalhes do pedido.
+- Carrinho persistido no navegador por usuário autenticado, com alteração de quantidades, remoção de itens e cálculo de subtotais e total.
+- Finalização de compra com validação de disponibilidade e estoque, baixa de estoque em transação e limpeza do carrinho após sucesso.
+- Histórico de compras em **Meus pedidos**, do mais recente ao mais antigo, e detalhes com situação, data, itens e valores pagos.
 
 ### Administração e autenticação
 
@@ -35,6 +37,13 @@ O projeto aplica conceitos de APIs REST, programação em camadas, bancos de dad
 - Cadastro, alteração e exclusão de plataformas e gêneros.
 - Listagem de pedidos com filtro por situação e atualização de situação (`Pendente`, `Pago`, `Enviado`, `Cancelado`).
 - Login, logout, consulta do usuário autenticado e controle de acesso por perfil (`Administrador` e `Cliente`).
+
+### Interface e experiência de uso
+
+- Identidade visual **Acervo de Cartuchos**, com vitrine inspirada em prateleiras de jogos e artes por gênero.
+- Menu responsivo com opções específicas para visitantes, clientes e administradores.
+- Estados padronizados de carregamento, erro e lista vazia, com atenção à legibilidade e ao foco de teclado.
+- Rotas protegidas por autenticação e perfil, com controle de acesso aos pedidos no backend.
 
 ## Tecnologias
 
@@ -92,7 +101,7 @@ cd Retro-Games
 
 ### 2. Configurar o banco de dados
 
-Com o MySQL em execução, crie o banco e utilize uma conta local com permissões sobre ele:
+No Ubuntu, se necessário, inicie o MySQL com `sudo systemctl start mysql`. Com o MySQL em execução, crie o banco e utilize uma conta local com permissões sobre ele:
 
 ```sql
 CREATE DATABASE retrogames CHARACTER SET utf8mb4;
@@ -195,10 +204,34 @@ npm run lint
 npm run build
 ```
 
+### Revisão final
+
+A revisão da [issue #29](https://github.com/allanvictor-dev/Retro-Games/issues/29) contempla a responsividade em 360 px e 1366 px, as heurísticas de Nielsen e o fluxo de cadastro, carrinho, compra, histórico, detalhes e gestão administrativa.
+
+Conforme os resultados registrados no [PR #43](https://github.com/allanvictor-dev/Retro-Games/pull/43):
+
+- Backend: 52 testes aprovados, sem falhas.
+- Frontend: lint sem erros e build concluído.
+- Auditoria em 360 px e 1366 px com API simulada: sem rolagem horizontal, imagens quebradas ou erros JavaScript.
+
+A validação manual completa com a API e o MySQL reais nas duas resoluções não foi confirmada nesse PR.
+
 ## Status do projeto
 
-Projeto acadêmico em desenvolvimento incremental, seguindo os roteiros e a especificação técnica do curso. As diretrizes de desenvolvimento estão disponíveis em [AGENTS.md](AGENTS.md).
+As funcionalidades previstas nas issues do projeto foram integradas à branch `main`. As entregas de identidade visual (#20), menu por perfil (#21) e revisão final (#29) também foram integradas, pelos PRs #41, #42 e #43, respectivamente. Em 29/11/2026, não havia issues abertas no repositório.
+
+As diretrizes de desenvolvimento estão disponíveis em [AGENTS.md](AGENTS.md).
+
+## Integrantes do Grupo
+
+| Nome Completo | Matrícula / E-mail | GitHub / Usuário | Branch Individual |
+| --- | --- | --- | --- |
+| **Eurico Santiago Climaco Rodrigues** | san14311982@gmail.com / 2024.1.08.036 | [@Santiago1431](https://github.com/Santiago1431) | `dev-santiago` |
+| **Adauclever Pacheco Lino** | adauclever@gmail.com / 2025.1.08.001 | [@Adauclever](https://github.com/Adauclever) | `dev-adauclever` |
+| **Allan Victor Pereira da Silva** | allanvictorpdasilva@gmail.com / 2025.2.08.002 | [@allanvictor-dev](https://github.com/allanvictor-dev) | `dev-allan` |
+| **Gabriel Henrique Silva Pereira** | gabrielhspereira36@gmail.com / 2025.1.08.036 | [@gabrielhsp-sys](https://github.com/gabrielhsp-sys) | `dev-gabriel` |
 
 ---
 
-Desenvolvido por [Allan Victor](https://github.com/allanvictor-dev).
+Projeto acadêmico desenvolvido em equipe.
+
